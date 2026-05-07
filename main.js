@@ -98,12 +98,19 @@ function goSlide(dir){
   if(dir==="prev") idx=(idx-1+cards.length)%cards.length;
   else if(dir==="next") idx=(idx+1)%cards.length;
   else idx=dir;
-  cards[idx].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});
+  track.scrollTo({left:cards[idx].offsetLeft - track.offsetLeft, behavior:"smooth"});
   dots.forEach((d,i)=>d.classList.toggle("active",i===idx));
 }
 
 function startAutoplay(){
-  autoplayTimer=setInterval(()=>goSlide("next"), 3500);
+  autoplayTimer=setInterval(()=>{
+    const track=document.getElementById("carrusel");
+    const cards=track.querySelectorAll(".testimonial-card");
+    const dots=document.querySelectorAll(".carousel-dot");
+    idx=(idx+1)%cards.length;
+    track.scrollTo({left:cards[idx].offsetLeft - track.offsetLeft, behavior:"smooth"});
+    dots.forEach((d,i)=>d.classList.toggle("active",i===idx));
+  }, 6000);
 }
 
 function stopAutoplay(){
@@ -115,13 +122,13 @@ const carruselEl=document.getElementById("carrusel");
 carruselEl.addEventListener("mouseenter", stopAutoplay);
 carruselEl.addEventListener("mouseleave", startAutoplay);
 carruselEl.addEventListener("touchstart", stopAutoplay, {passive:true});
-carruselEl.addEventListener("touchend", ()=>setTimeout(startAutoplay, 4000), {passive:true});
+carruselEl.addEventListener("touchend", ()=>setTimeout(startAutoplay, 8000), {passive:true});
 
 // Also pause when user clicks arrows
 document.querySelectorAll(".arrow-btn").forEach(btn=>{
   btn.addEventListener("click",()=>{
     stopAutoplay();
-    setTimeout(startAutoplay, 5000);
+    setTimeout(startAutoplay, 8000);
   });
 });
 
